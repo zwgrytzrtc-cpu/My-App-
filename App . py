@@ -1,0 +1,27 @@
+import streamlit as st
+from gtts import gTTS
+import io
+import PyPDF2
+import docx
+
+st.set_page_config(page_title="Study Transcriber", page_icon="📝")
+
+st.title("📝 Study Transcriber")
+st.write("Lade deine Datei hoch und lass sie vorlesen!")
+
+uploaded_file = st.file_uploader("Datei hochladen", type=["pdf", "docx", "txt"])
+
+if uploaded_file is not None:
+    text = ""
+    
+    # PDF lesen
+    if uploaded_file.name.endswith('.pdf'):
+        pdf_reader = PyPDF2.PdfReader(uploaded_file)
+        for page in pdf_reader.pages:
+            text += page.extract_text()
+    
+    # Word lesen
+    elif uploaded_file.name.endswith('.docx'):
+        doc = docx.Document(uploaded_file)
+        for para in doc.paragraphs:
+            text += para.text + "\n"
